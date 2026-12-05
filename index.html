@@ -336,7 +336,7 @@
   <span><span class="kbd">Drag</span>घुमाएँ</span>
   <span><span class="kbd">Click</span>Product Details</span>
   <span><b>Welcome Gate</b>&nbsp;= अंदर एंट्री</span>
-  <span style="opacity:.55">VER 30-09 · OWL v7</span>
+  <span style="opacity:.55">VER 30-09 · OWL v7.1</span>
 </div>
 
 <div class="hud tooltip" id="tooltip"></div>
@@ -619,11 +619,11 @@ function createCGIMaterialMaps(THREE, maxAniso = 8) {
   const cGld = document.createElement('canvas'); cGld.width = cGld.height = G;
   const gGld = cGld.getContext('2d');
   const gGr = gGld.createLinearGradient(0, 0, G, G * 0.45);
-  gGr.addColorStop(0.00, '#f4e0a3');
-  gGr.addColorStop(0.26, '#e2c16b');
-  gGr.addColorStop(0.50, '#c89f44');
-  gGr.addColorStop(0.74, '#eed690');
-  gGr.addColorStop(1.00, '#f4e0a3');
+  gGr.addColorStop(0.00, '#e8d59c');
+  gGr.addColorStop(0.26, '#d2b160');
+  gGr.addColorStop(0.50, '#b58e3c');
+  gGr.addColorStop(0.74, '#e0c985');
+  gGr.addColorStop(1.00, '#e8d59c');
   gGld.fillStyle = gGr; gGld.fillRect(0, 0, G, G);
   // Subtle micro-polish specular map (~0.09..0.15 roughness)
   const cGR = document.createElement('canvas'); cGR.width = cGR.height = G;
@@ -831,31 +831,31 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
 
   const sfx = new OwlSFX();
 
-  // --- Shared Photorealistic Luxury CGI PBR Materials (Cohesive Finish v5) ---
+  // --- Shared Photorealistic Studio PBR Materials (Zero-Bleed Physical Calibration v7.1) ---
   const matBlackCore = new THREE.MeshPhysicalMaterial({
-    color: 0x0b0e14,
-    roughness: 0.055,
-    metalness: hasEnv ? 0.09 : 0.05,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.020,
+    color: 0x090b10,
+    roughness: 0.065,
+    metalness: hasEnv ? 0.06 : 0.04,
+    clearcoat: 0.92,
+    clearcoatRoughness: 0.032,
     ior: 1.49,
-    reflectivity: 1.0,
+    reflectivity: 0.90,
     bumpMap: maps.acrylicMicroBump,
-    bumpScale: 0.0009,
-    envMapIntensity: 0.96,
+    bumpScale: 0.0008,
+    envMapIntensity: 0.58,
   });
 
   const matBlackMask = new THREE.MeshPhysicalMaterial({
-    color: 0x06080d,
-    roughness: 0.035,
-    metalness: hasEnv ? 0.08 : 0.05,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.014,
+    color: 0x05070b,
+    roughness: 0.045,
+    metalness: hasEnv ? 0.05 : 0.04,
+    clearcoat: 0.95,
+    clearcoatRoughness: 0.024,
     ior: 1.49,
-    reflectivity: 1.0,
+    reflectivity: 0.92,
     bumpMap: maps.acrylicMicroBump,
-    bumpScale: 0.0007,
-    envMapIntensity: 1.12,
+    bumpScale: 0.0006,
+    envMapIntensity: 0.64,
   });
 
   const matSilverACP = new THREE.MeshPhysicalMaterial({
@@ -863,129 +863,133 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
     roughnessMap: maps.silverRough,
     bumpMap: maps.silverBump,
     bumpScale: 0.0075,
-    color: 0xd6dce3,
-    metalness: hasEnv ? 0.88 : 0.50,
-    roughness: hasEnv ? 0.88 : 0.65,
-    clearcoat: 0.14,
-    clearcoatRoughness: 0.24,
-    envMapIntensity: 0.94,
+    color: 0xd1d6dd,
+    metalness: hasEnv ? 0.84 : 0.48,
+    roughness: hasEnv ? 0.86 : 0.66,
+    clearcoat: 0.08,
+    clearcoatRoughness: 0.28,
+    envMapIntensity: 0.66,
   });
 
   const matMirrorGold = new THREE.MeshPhysicalMaterial({
     map: maps.goldAlbedo,
     roughnessMap: maps.goldRough,
-    color: 0xe6c873,
-    metalness: hasEnv ? 0.95 : 0.56,
-    roughness: hasEnv ? 0.76 : 0.52,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.022,
-    ior: 1.52,
-    emissive: 0x261a06,
-    emissiveIntensity: 0.03,
-    envMapIntensity: 1.15,
+    color: 0xd8bb72,
+    metalness: hasEnv ? 0.93 : 0.56,
+    roughness: hasEnv ? 0.80 : 0.54,
+    clearcoat: 0.95,
+    clearcoatRoughness: 0.028,
+    ior: 1.50,
+    emissive: 0x000000,
+    emissiveIntensity: 0.0,
+    envMapIntensity: 0.82,
   });
 
-  // 3000K WARM WHITE OPAL NEON ACRYLIC — Eye Rings (R1/R2 -> replaced Red Acrylic!)
+  // 3000K WARM WHITE OPAL DIFFUSER ACRYLIC — Eye Rings (crisp backlit acrylic, zero bloom bleed!)
   const matRedGlow = new THREE.MeshPhysicalMaterial({
     map: maps.warmOpalAlbedo,
     emissiveMap: maps.warmOpalAlbedo,
-    color: 0xfff6e8,
-    emissive: 0xffd79b,
-    emissiveIntensity: 0.88,
-    metalness: 0.01,
-    roughness: 0.14,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.020,
+    color: 0xf6efe4,
+    emissive: 0xffefd4,
+    emissiveIntensity: 0.28,
+    metalness: 0.0,
+    roughness: 0.24,
+    clearcoat: 0.85,
+    clearcoatRoughness: 0.045,
     ior: 1.49,
-    reflectivity: 0.95,
-    envMapIntensity: 0.90,
+    reflectivity: 0.80,
+    envMapIntensity: 0.45,
+    toneMapped: true,
   });
 
   // SOLID NON-GLOWING Deep Lacquered Crimson Cast Acrylic — Beak / Nose (R3, LED 100% OFF!)
   const matBeakSolid = new THREE.MeshPhysicalMaterial({
-    color: 0x9e0c1b,
+    color: 0x9b0d1b,
     emissive: 0x000000,
     emissiveIntensity: 0.0,
-    metalness: 0.03,
-    roughness: 0.075,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.018,
+    metalness: 0.02,
+    roughness: 0.09,
+    clearcoat: 0.95,
+    clearcoatRoughness: 0.028,
     ior: 1.49,
-    reflectivity: 0.98,
+    reflectivity: 0.90,
     bumpMap: maps.acrylicMicroBump,
-    bumpScale: 0.0007,
-    envMapIntensity: 0.95,
+    bumpScale: 0.0006,
+    envMapIntensity: 0.55,
   });
 
-  // PROUD LUXURY CLEAR FROSTED CAST ACRYLIC NEON CORE (sticks out past Black Base 360°!)
+  // SANDBLASTED FROSTED CLEAR CAST ACRYLIC NEON CORE (physical edge-lit PMMA, zero yellow wash!)
   const matClearNeonAcrylic = new THREE.MeshPhysicalMaterial({
     map: maps.warmOpalAlbedo,
-    color: 0xfffaf0,
-    emissive: 0xffd9a0,
-    emissiveIntensity: 0.78,
-    transparent: true,
-    opacity: 0.82,
-    roughness: 0.17,
-    metalness: 0.01,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.014,
-    ior: 1.49,
-    reflectivity: 1.0,
-    envMapIntensity: 1.32,
-  });
-
-  // Outer Diamond-Polished Crystal-Clear Acrylic Bevel Glaze (luxury glass edge catchlight!)
-  const matClearAcrylicRim = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    emissive: 0xffe4bc,
+    color: 0xf2f4f7,
+    emissive: 0xfff0d4,
     emissiveIntensity: 0.22,
     transparent: true,
-    opacity: 0.34,
-    roughness: 0.03,
-    metalness: 0.02,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.010,
-    ior: 1.50,
-    depthWrite: false,
-    envMapIntensity: 1.55,
+    opacity: 0.72,
+    roughness: 0.30,
+    metalness: 0.0,
+    clearcoat: 0.85,
+    clearcoatRoughness: 0.035,
+    ior: 1.49,
+    reflectivity: 0.85,
+    envMapIntensity: 0.65,
+    toneMapped: true,
   });
 
-  // Embedded Internal 12V 3000K Warm White COB Neon Strip inside the Clear Acrylic lip!
+  // Outer Diamond-Polished Crystal-Clear Acrylic Bevel Glaze (thin crisp glass chamfer, no cloudy shell!)
+  const matClearAcrylicRim = new THREE.MeshPhysicalMaterial({
+    color: 0xf6f8fb,
+    emissive: 0xfff2dc,
+    emissiveIntensity: 0.04,
+    transparent: true,
+    opacity: 0.16,
+    roughness: 0.05,
+    metalness: 0.02,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.018,
+    ior: 1.50,
+    depthWrite: false,
+    envMapIntensity: 0.70,
+    toneMapped: true,
+  });
+
+  // Embedded Internal 12V 3000K Warm White COB Neon Strip (properly tone-mapped -> NO HDR bloom blowout!)
   const matEdgeLED = new THREE.MeshStandardMaterial({
-    color: 0xfffbf2,
-    emissive: 0xffdca4,
-    emissiveIntensity: 1.75,
-    roughness: 0.16,
-    metalness: 0.01,
-    toneMapped: false,
+    color: 0xfff8ec,
+    emissive: 0xffefd4,
+    emissiveIntensity: 0.48,
+    roughness: 0.26,
+    metalness: 0.0,
+    toneMapped: true,
   });
 
   // Piano-black deep spherical glass/acrylic eye orb
   const matEyeOrb = new THREE.MeshPhysicalMaterial({
     color: 0x030407,
-    roughness: 0.015,
-    metalness: 0.05,
+    roughness: 0.022,
+    metalness: 0.04,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.008,
+    clearcoatRoughness: 0.012,
     ior: 1.52,
-    reflectivity: 1.0,
-    envMapIntensity: 1.45,
+    reflectivity: 0.95,
+    envMapIntensity: 0.82,
   });
 
+  // Disabled old red additive iris ring (caused red bleed inside warm-white opal eyes!)
   const matIrisRim = new THREE.MeshBasicMaterial({
-    color: 0xff3a4c,
+    color: 0x181b22,
     transparent: true,
-    opacity: 0.48,
-    blending: THREE.AdditiveBlending,
+    opacity: 0.0,
     depthWrite: false,
   });
-  const matWhiteGlow = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+  const matWhiteGlow = new THREE.MeshBasicMaterial({ color: 0xf4f6f9, toneMapped: true });
   const matLid = new THREE.MeshPhysicalMaterial({
     color: 0x0b0e14,
     roughness: 0.10,
-    metalness: 0.22,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.04,
+    metalness: 0.18,
+    clearcoat: 0.90,
+    clearcoatRoughness: 0.045,
+    envMapIntensity: 0.60,
     side: THREE.DoubleSide,
   });
   const matBlush = new THREE.MeshBasicMaterial({
@@ -996,19 +1000,19 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
   });
   const matTurntableDark = new THREE.MeshPhysicalMaterial({
     color: 0x11151e,
-    roughness: 0.18,
-    metalness: 0.55,
-    clearcoat: 0.85,
-    clearcoatRoughness: 0.10,
-    envMapIntensity: 1.6,
+    roughness: 0.22,
+    metalness: 0.48,
+    clearcoat: 0.78,
+    clearcoatRoughness: 0.12,
+    envMapIntensity: 0.72,
   });
   const matTurntableRing = new THREE.MeshStandardMaterial({
-    color: 0xfff8ec,
-    emissive: 0xffdca6,
-    emissiveIntensity: 1.25,
-    roughness: 0.20,
-    metalness: 0.02,
-    toneMapped: false,
+    color: 0xfff7e8,
+    emissive: 0xffefd4,
+    emissiveIntensity: 0.42,
+    roughness: 0.28,
+    metalness: 0.0,
+    toneMapped: true,
   });
 
   // Shared geometry builder (silky 5-segment beveled edges for realistic specular catch!)
@@ -1141,7 +1145,7 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
     plinthFloorGlowMat = new THREE.MeshBasicMaterial({
       map: maps.warmBloomTex || maps.redBloomTex,
       transparent: true,
-      opacity: 0.46,
+      opacity: 0.0,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       side: THREE.DoubleSide,
@@ -1534,11 +1538,11 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
   baseBackGrp.add(bodyBaseB);
   regPull('black_base_b', 'back', bodyBaseB, [0, 0, -0.65], [bodyBaseB]);
 
-  // Subtle 360° soft neon halo glow plane (scaled down gently in daylight for realism)
+  // Subtle 360° soft neon halo glow plane (zero haze on frame 0; only whisper-subtle at deep night)
   const coreHaloMat = new THREE.MeshBasicMaterial({
     map: maps.redBloomTex,
     transparent: true,
-    opacity: 0.24,
+    opacity: 0.0,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
@@ -1845,8 +1849,8 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
     };
     const [r1x, r1y] = DATA.centers.r1;
     const [r2x, r2y] = DATA.centers.r2;
-    t3B.add(addRedBloom(r1x, r1y, 0.084, 0.92, 0.78, 0.42));
-    t3B.add(addRedBloom(r2x, r2y, 0.084, 0.92, 0.78, 0.42));
+    t3B.add(addRedBloom(r1x, r1y, 0.084, 0.92, 0.78, 0.0));
+    t3B.add(addRedBloom(r2x, r2y, 0.084, 0.92, 0.78, 0.0));
 
     // Articulated SOLID NON-GLOWING Red Beak / Nose (R3 — RED LIGHT BAND / OFF!)
     const [bkx, bky] = DATA.centers.r3;
@@ -1863,9 +1867,9 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
     mouthInner.position.set(bkx, bky - 0.04, 0.075);
     t3B.add(mouthInner);
 
-    // Tight soft local eye-level PointLight (kept above beak so beak stays clean natural gloss!)
-    const rLight = new THREE.PointLight(0xffe0b0, 0.58, 1.55, 2.0);
-    rLight.position.set(0, 1.02, 0.48);
+    // Tight soft local eye-level PointLight (very low micro-fill so ACP & black acrylic stay pure, zero bleed!)
+    const rLight = new THREE.PointLight(0xfff4e2, 0.08, 0.58, 2.0);
+    rLight.position.set(0, 1.02, 0.36);
     t3B.add(rLight);
     redLights.push(rLight);
 
@@ -2027,14 +2031,14 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
   const eyeTargetW = new THREE.Vector3();
   const localEyeTarget = new THREE.Vector3();
   const tmpColor = new THREE.Color();
-  const curEdgeCol = new THREE.Color(0xffdca6);
-  const cWarm = new THREE.Color(0xffdca6); // Luxury 3000K Warm White Neon!
-  const cPure = new THREE.Color(0xf4f8ff); // Crisp 5000K Gallery White
-  const cRuby = new THREE.Color(0xdc1e32);
-  const cGold = new THREE.Color(0xf5c056);
-  const cIce  = new THREE.Color(0xbadfff);
-  const cPink = new THREE.Color(0xff5c94);
-  const cCyan = new THREE.Color(0x38bdf8);
+  const curEdgeCol = new THREE.Color(0xfff0d6);
+  const cWarm = new THREE.Color(0xfff0d6); // Natural 3000K architectural warm-white (no orange syrup cast)
+  const cPure = new THREE.Color(0xf4f7fc); // Crisp 5000K Gallery White
+  const cRuby = new THREE.Color(0xc42838);
+  const cGold = new THREE.Color(0xe6c478);
+  const cIce  = new THREE.Color(0xc8e2f8);
+  const cPink = new THREE.Color(0xe684a4);
+  const cCyan = new THREE.Color(0x7ac4e8);
 
 
   // Live scaled material specs calculator (updates automatically with 24"-60" mascot height!)
@@ -2564,28 +2568,34 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
 
     matBlush.opacity = lerp(matBlush.opacity, blushA, dt * 8);
 
-    // --- NATURAL DAY / NIGHT BALANCED EYE RING & CLEAR ACRYLIC NEON CORE LIGHTING ---
-    // Note: Beak / Nose (r3 -> matBeakSolid) intentionally has ZERO red LED light!
-    const pulse = 0.94 + Math.sin(t * (ex === 'dance' ? 9.5 : 2.2)) * 0.06;
+    // --- PHYSICAL ZERO-BLEED DAY / NIGHT MATERIAL & LED CALIBRATION (v7.1) ---
+    // Keeps every material razor-sharp (zero fake additive fog / zero HDR bloom blowout)
+    // Note: Beak / Nose (r3 -> matBeakSolid) & Mirror Gold (G1–G4) always have ZERO emissive!
+    const pulse = 0.97 + Math.sin(t * (ex === 'dance' ? 7.5 : 1.8)) * 0.03;
     const dayEase = clamp(nightBoost, 0, 1); // 0 = bright midday, 0.45 = sunset, 1 = midnight
-    const envBoost = 0.24 + dayEase * 1.18;  // subtle realistic sheen in day, luminous rich neon at dusk/night!
-    const rPower = st.redGlow * redMult * pulse * envBoost;
+    const glowScale = clamp(st.redGlow, 0, 1.8);
+    const exprLift = clamp(redMult, 0.85, 1.18);
+    const ledFactor = glowScale * pulse * lerp(0.24, 1.0, dayEase);
 
-    // Natural daylight metal & acrylic reflection adaptation (prevents daylight blow-out!)
-    matSilverACP.envMapIntensity = lerp(0.86, 1.15, dayEase);
-    matMirrorGold.envMapIntensity = lerp(1.05, 1.32, dayEase);
-    matBlackCore.envMapIntensity = lerp(0.88, 1.18, dayEase);
+    // Balanced physical PBR environment reflections (prevents sunset/night sky tint from washing out silver & black)
+    matSilverACP.envMapIntensity = lerp(0.62, 0.78, dayEase);
+    matMirrorGold.envMapIntensity = lerp(0.78, 0.94, dayEase);
+    matMirrorGold.emissiveIntensity = 0;
+    matBlackCore.envMapIntensity = lerp(0.54, 0.68, dayEase);
+    matBlackMask.envMapIntensity = lerp(0.60, 0.74, dayEase);
 
-    // Eye rings R1, R2 only (never beak!)
+    // Eye rings R1, R2: crisp backlit opal acrylic (clean separation inside black mask B1 — zero halo smear!)
     matRedGlow.emissive.copy(cWarm);
-    matRedGlow.emissiveIntensity = lerp(matRedGlow.emissiveIntensity, clamp(0.88 * rPower, 0.08, 2.35), dt * 7);
-    matIrisRim.opacity = clamp(0.18 * rPower, 0.04, 0.58);
+    const eyeTgt = clamp(0.50 * ledFactor * exprLift, 0.06, 0.68);
+    matRedGlow.emissiveIntensity = lerp(matRedGlow.emissiveIntensity, eyeTgt, dt * 7);
+    matIrisRim.opacity = 0; // No red additive ring bleed inside warm-white opal eyes
     for (let i = 0; i < allRedBlooms.length; i++) {
-      const b = allRedBlooms[i];
-      b.mat.opacity = clamp(b.baseOp * rPower * (0.14 + dayEase * 0.78), 0, 0.72);
+      // Kill oversized additive eye-smear quads that bled onto the black mask & gold brow
+      allRedBlooms[i].mat.opacity = 0;
     }
     for (let i = 0; i < redLights.length; i++) {
-      redLights[i].intensity = clamp(0.65 * rPower * (0.12 + dayEase * 1.15), 0, 2.4);
+      // Tiny realistic micro-fill only at night; zero orange wash across Silver ACP / Black / Beak
+      redLights[i].intensity = clamp(0.11 * glowScale * dayEase * dayEase, 0, 0.14);
     }
 
     // Center Clear Frosted Acrylic Neon Core sandwiched between Front & Back faces!
@@ -2595,26 +2605,29 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
     }
     curEdgeCol.lerp(tgtEdge, dt * 4.5);
 
-    const neonBoost = clamp(st.redGlow * pulse * (0.34 + dayEase * 1.28), 0.05, 3.2);
+    // Physical frosted clear PMMA: translucent glass look in day, clean tight 3000K backlit edge at night
     matClearNeonAcrylic.emissive.copy(curEdgeCol);
-    matClearNeonAcrylic.emissiveIntensity = clamp(0.68 * neonBoost, 0.16, 2.0);
-    matClearNeonAcrylic.opacity = lerp(0.76, 0.90, dayEase);
+    matClearNeonAcrylic.emissiveIntensity = clamp(0.40 * ledFactor, 0.06, 0.54);
+    matClearNeonAcrylic.opacity = lerp(0.66, 0.76, dayEase);
     matClearAcrylicRim.emissive.copy(curEdgeCol);
-    matClearAcrylicRim.emissiveIntensity = clamp(0.26 * neonBoost, 0.04, 0.95);
+    matClearAcrylicRim.emissiveIntensity = clamp(0.07 * ledFactor, 0.0, 0.10);
 
+    // Internal 3000K COB strip — calibrated below HDR bloom blowout threshold so edges stay crisp!
     matEdgeLED.emissive.copy(curEdgeCol);
-    matEdgeLED.color.copy(curEdgeCol).lerp(new THREE.Color(0xffffff), 0.42);
-    matEdgeLED.emissiveIntensity = clamp(1.35 * neonBoost, 0.15, 3.4);
+    matEdgeLED.color.copy(curEdgeCol).lerp(new THREE.Color(0xffffff), 0.55);
+    matEdgeLED.emissiveIntensity = clamp(0.76 * ledFactor, 0.12, 0.90);
 
+    // Eliminate giant flat foggy body aura plane (only whisper-faint ambient silhouette at deep night)
     coreHaloMat.color.copy(curEdgeCol);
-    coreHaloMat.opacity = clamp(0.18 * st.redGlow * pulse * (0.06 + dayEase * 0.78), 0, 0.52);
+    coreHaloMat.opacity = clamp(0.032 * glowScale * dayEase * dayEase, 0, 0.038);
 
+    // Clean crisp turntable LED rim (zero muddy orange flare)
     matTurntableRing.emissive.copy(curEdgeCol);
-    matTurntableRing.color.copy(curEdgeCol).lerp(new THREE.Color(0xffffff), 0.28);
-    matTurntableRing.emissiveIntensity = clamp(1.15 * neonBoost, 0.12, 3.0);
+    matTurntableRing.color.copy(curEdgeCol).lerp(new THREE.Color(0xffffff), 0.48);
+    matTurntableRing.emissiveIntensity = clamp(0.64 * ledFactor, 0.10, 0.78);
     if (plinthFloorGlowMat) {
       plinthFloorGlowMat.color.copy(curEdgeCol);
-      plinthFloorGlowMat.opacity = clamp(0.24 * st.redGlow * pulse * (0.05 + dayEase * 0.82), 0, 0.58);
+      plinthFloorGlowMat.opacity = clamp(0.055 * glowScale * dayEase * dayEase, 0, 0.065);
     }
 
     // Beak strictly non-emissive at all times
@@ -2647,7 +2660,7 @@ function createArtVisionOwlMascot(THREE, opts = {}) {
       setSizeInches(defaultSizeInches);
       st.manualExplode = 0;
       st.externalExplode = 0;
-      st.redGlow = 1.15;
+      st.redGlow = 0.90;
       st.haloMode = 'warm';
       st.spinEnabled = true;
       st.spinSpeed = 0.50;
@@ -5205,7 +5218,7 @@ function spawnOwlFX(kind, text, color, _count, cx, cy){
     spinEnabled: true,
     spinSpeed: 0.46,
     walkEnabled: true,
-    redGlow: 1.05,
+    redGlow: 0.80,
     haloMode: 'warm',
     soundEnabled: false,
     onMoodChange: (_key, label) => {
@@ -5249,30 +5262,30 @@ function spawnOwlFX(kind, text, color, _count, cx, cy){
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
   });
   owlFloorGlowMat = new THREE.MeshBasicMaterial({
-    map: glowTex, transparent: true, opacity: .28,
+    map: glowTex, transparent: true, opacity: 0.0,
     depthWrite: false, blending: THREE.AdditiveBlending
   });
-  const glowDisc = new THREE.Mesh(new THREE.PlaneGeometry(3.45, 3.45), owlFloorGlowMat);
+  const glowDisc = new THREE.Mesh(new THREE.PlaneGeometry(2.75, 2.75), owlFloorGlowMat);
   glowDisc.rotation.x = -Math.PI / 2;
   glowDisc.position.y = 0.018;
   glowDisc.raycast = noRaycast;
   owl.add(glowDisc);
 
   const floorRing = new THREE.Mesh(
-    new THREE.RingGeometry(1.14, 1.24, 64),
-    new THREE.MeshBasicMaterial({ color: 0xe6c873, transparent: true, opacity: .32, side: THREE.DoubleSide, depthWrite: false })
+    new THREE.RingGeometry(1.16, 1.21, 64),
+    new THREE.MeshBasicMaterial({ color: 0xcab06c, transparent: true, opacity: .18, side: THREE.DoubleSide, depthWrite: false })
   );
   floorRing.rotation.x = -Math.PI / 2;
   floorRing.position.y = 0.022;
   floorRing.raycast = noRaycast;
   owl.add(floorRing);
 
-  /* ---- Upgraded Wayfinding LEFT Direction Arrow (matches Silver ACP / Black / 24K Gold / Ruby Red) ---- */
-  const arrSilver = new THREE.MeshPhysicalMaterial({ color: 0xd6dce3, roughness: .26, metalness: .88, clearcoat: .3 });
-  const arrBlack  = new THREE.MeshPhysicalMaterial({ color: 0x0b0e14, roughness: .07, metalness: .12, clearcoat: 1.0, clearcoatRoughness: .02 });
-  const arrGold   = new THREE.MeshPhysicalMaterial({ color: 0xe6c873, roughness: .16, metalness: .95, clearcoat: 1.0, clearcoatRoughness: .02 });
-  const arrRed    = new THREE.MeshPhysicalMaterial({ color: 0xc41a28, emissive: 0x520810, emissiveIntensity: .28, roughness: .1, clearcoat: 1.0 });
-  NEON_TICKLE.push({ m: arrRed, day: .18, night: .95 });
+  /* ---- Upgraded Wayfinding LEFT Direction Arrow (crisp non-bleeding Silver ACP / Black / 24K Gold / Ruby Red) ---- */
+  const arrSilver = new THREE.MeshPhysicalMaterial({ color: 0xd1d6dd, roughness: .30, metalness: .84, clearcoat: .12, envMapIntensity: .66 });
+  const arrBlack  = new THREE.MeshPhysicalMaterial({ color: 0x090b10, roughness: .07, metalness: .06, clearcoat: .92, clearcoatRoughness: .03, envMapIntensity: .58 });
+  const arrGold   = new THREE.MeshPhysicalMaterial({ color: 0xd8bb72, roughness: .18, metalness: .93, clearcoat: .95, clearcoatRoughness: .03, envMapIntensity: .80 });
+  const arrRed    = new THREE.MeshPhysicalMaterial({ color: 0xa10f1e, emissive: 0x2e0408, emissiveIntensity: .04, roughness: .10, metalness: .02, clearcoat: .95, envMapIntensity: .55 });
+  NEON_TICKLE.push({ m: arrRed, day: .02, night: .14 });
 
   function arrPanel(shape, depth, mat, z, parent, bevel){
     const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: !!bevel, bevelThickness: .012, bevelSize: .012, bevelSegments: 2, curveSegments: 24 });
@@ -5300,7 +5313,7 @@ function spawnOwlFX(kind, text, color, _count, cx, cy){
   // Double-sided rear arrow face too
   arrPanel(goldTrim, .03, arrGold, -.09, arrow, false);
   arrPanel(aw, .045, arrRed, -.13, arrow, true);
-  const dotF = new THREE.Mesh(new THREE.CircleGeometry(.085, 24), new THREE.MeshBasicMaterial({ color: 0xfff6e8 }));
+  const dotF = new THREE.Mesh(new THREE.CircleGeometry(.085, 24), new THREE.MeshStandardMaterial({ color: 0xebe8e2, roughness: .22, metalness: 0 }));
   dotF.position.set(.56, 0, .148); arrow.add(dotF);
   const dotB = dotF.clone(); dotB.position.z = -.148; dotB.rotation.y = Math.PI; arrow.add(dotB);
   arrow.position.set(PX, 3.05, .1);
@@ -8336,7 +8349,8 @@ function animate(){
       const hoverBob = Math.sin(t * 1.45) * 0.055;
       owlMascot.root.position.y = OWL_FLOAT_BASE_Y + hoverBob;
       if(owlFloorGlowMat){
-        owlFloorGlowMat.opacity = (0.14 + owlNightBoost * 0.48) * (0.92 + Math.sin(t * 2.2) * 0.08);
+        // Ultra-subtle natural warm floor bounce ONLY at dusk/night — zero yellow wash on pavers
+        owlFloorGlowMat.opacity = (owlNightBoost * owlNightBoost * 0.075) * (0.96 + Math.sin(t * 2.0) * 0.04);
       }
     }
   }
