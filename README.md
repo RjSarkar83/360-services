@@ -1,49 +1,18 @@
-# ArtViSiON — Interactive 3D Showroom
+# ArtViSiON 360-Services — Owl Mascot v7 Drop-In Update
 
-**Production Design · Branding · Signage · Vector Art — Indore**
+Repository: `https://github.com/RjSarkar83/360-services` (branch: **`rj`**)  
+Live URL: `https://rjsarkar83.github.io/360-services/`
 
-Ek interactive 3D showroom experience jo ArtViSiON ki saari services ko ek virtual environment me dikhata hai — bahar ka plaza, 12 clickable products, aur andar division-wise gallery.
+## What's Upgraded
+- Replaced the old primitive red-ellipse **Owl Direction Mascot (Product #7)** with the new **ArtViSiON CGI Owl Mascot v7** (`owl-mascot-3d.js` embedded cleanly inside `index.html` — zero extra JS files required, 100% compatible with local `./lib/three.module.js` r160).
+- **Double-sided 6-layer fabrication:** 3 mm brushed Silver ACP (`0°/180°` grain), 8+3 mm piano Jet Black cast acrylic, 24K Mirror Gold brow/sash/feet, proud 12 mm Clear Frosted **3000K warm-white neon core**, warm-white opal infinity (`∞`) eyes, solid non-lit deep crimson beak.
+- **1 ft Levitating 360° Motorized Turntable** with warm 3000K magnetic hover floor glow + upgraded **LEFT Direction Wayfinding Arrow** (Silver ACP / Piano Black / 24K Gold trim / Ruby Red double-sided acrylic).
+- **Auto Day/Night Neon Sync:** Adapts smoothly to the showroom's real-time Indore sky phase (`day`, `dawn`, `sunset`, `night`) and works with the built-in HDR bloom shader.
+- **Interactive Controls inside Owl Info Panel:** `Wave`, `Dance`, `Love`, `Tickle`, `Wink`, `Explode` (layer-by-layer), `Spin`, `Sound`, direct 3D body-zone tap reactions, front & back cursor eye-tracking, plus the **Red `Mascot Production Guideline & Material System ↓`** PDF download button.
+- Global showroom **Explode** button also explodes the Owl's layers symmetrically.
+- All other 20 showroom products, interior galleries, rickshaw, weather/rain, audio, and mobile Lite Mode remain **untouched**.
 
-🔗 **Live Demo:** `https://<your-username>.github.io/artvision-showroom/`
-
----
-
-## ✨ Features
-
-- **3D Environment (Three.js)** — mouse se zoom/drag, product par click = full-screen focus + details panel
-- **12 Products:** ACP Signage, Acrylic Letters, Window Display (saree mannequin + flying kiss), Backlight Fabric (live animated SEG), Arch Gate ("Welcome" click = enter), Offer Standee, Owl Mascot (namaste animation), Banner, Canvas Art, FMCG Kiosk, CNC (live cutting), Large Format Printer (live printing)
-- **Real-time Day/Night** — bahar ka mausam aapke local time se badalta hai
-- **Interior:** 5 division canvases (click = gallery), selfie zone, animated ceiling sky (rain/sunset/night + ambient sounds), full-wall backdrop
-- **Auto Rickshaw** — engine start hokar precinct ke chakkar lagata hai (synth putt-putt sound)
-- **Galleries:** 28 services, collage-style AI-generated photos, Before/After comparisons
-
-## 🚀 Deploy (GitHub Pages)
-
-1. Is repo ko GitHub par push/upload karo
-2. **Settings → Pages → Source:** `Deploy from a branch` → `main` / `root` → Save
-3. 1–2 minute me live!
-
-Koi build step nahi — pure static site (HTML + JS + assets).
-
-## 📁 Structure
-
-```
-index.html      — poora app (single file)
-assets/         — logo, gallery images, textures
-lib/            — three.js + OrbitControls (local, no CDN)
-```
-
-## 🎮 Controls
-
-| Action | Result |
-|---|---|
-| Scroll | Zoom in/out |
-| Drag | Rotate view |
-| Click product | Focus + details |
-| Click "Welcome" gate / roof structure | Enter showroom |
-| Esc | Back / exit |
-| ← → (focus me) | Agla/pichhla product |
-
----
-
-© ArtViSiON Production Design, Indore. All rights reserved.
+## 2-Step GitHub Pages Deploy (branch `rj`)
+1. Upload/replace **`index.html`** in the root of `RjSarkar83/360-services` (branch `rj`).
+2. Upload **`AV_Owl_9Plate_Masterpiece_Lookbook.pdf`** in the same root folder so the red PDF button inside the Owl panel downloads immediately.
+3. Commit to `rj` — GitHub Pages updates live in ~1–2 minutes (hard refresh `Ctrl+Shift+R`).
